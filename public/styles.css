@@ -1,0 +1,117 @@
+:root {
+  --navy: #1a3b5d;
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --text: #24292f;
+  --muted: #57606a;
+  --border: #d0d7de;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+header h1 { font-size: 20px; }
+
+#search {
+  flex: 1;
+  max-width: 480px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+#runbook-list { list-style: none; }
+#runbook-list li {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  border-radius: 4px;
+}
+#runbook-list li:hover { background: var(--bg); }
+.snippet { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.snippet mark { background: #fff3b0; }
+
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-left: 6px;
+}
+.sev-low { background: #dafbe1; }
+.sev-medium { background: #fff8c5; }
+.sev-high { background: #ffe8d1; }
+.sev-critical { background: #ffd7d5; }
+
+.meta { margin: 8px 0 14px; color: var(--muted); font-size: 13px; }
+
+#v-body {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+form label { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+form input, form select, form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+button {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover { opacity: 0.9; }
+button.danger { background: #cf222e; }
+
+#empty-state { color: var(--muted); padding: 30px; text-align: center; }

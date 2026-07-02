@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runbook Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>📘 Runbook Hub</h1>
+    <input id="search" type="search" placeholder="Search runbooks… (full-text)" autocomplete="off" />
+  </header>
+
+  <main>
+    <section id="list-panel">
+      <div class="panel-head">
+        <h2>Runbooks</h2>
+        <button id="new-btn">+ New</button>
+      </div>
+      <ul id="runbook-list"></ul>
+    </section>
+
+    <section id="detail-panel">
+      <div id="viewer" hidden>
+        <h2 id="v-title"></h2>
+        <p class="meta">
+          <span id="v-service" class="chip"></span>
+          <span id="v-severity" class="chip"></span>
+          <span id="v-tags"></span>
+        </p>
+        <pre id="v-body"></pre>
+        <button id="edit-btn">Edit</button>
+        <button id="delete-btn" class="danger">Delete</button>
+      </div>
+
+      <form id="editor" hidden>
+        <input type="hidden" id="e-id" />
+        <label>Title <input id="e-title" required /></label>
+        <label>Service <input id="e-service" placeholder="e.g. payments-api" /></label>
+        <label>Severity
+          <select id="e-severity">
+            <option>low</option><option>medium</option><option>high</option><option>critical</option>
+          </select>
+        </label>
+        <label>Tags (comma-separated) <input id="e-tags" placeholder="restart,database" /></label>
+        <label>Body <textarea id="e-body" rows="14" required></textarea></label>
+        <button type="submit">Save</button>
+        <button type="button" id="cancel-btn">Cancel</button>
+      </form>
+
+      <p id="empty-state">Select a runbook, or create one.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

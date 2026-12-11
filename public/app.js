@@ -10,6 +10,12 @@ const api = {
 };
 
 const $ = (sel) => document.querySelector(sel);
+
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// The search API marks matches with \x02 and \x03 so the snippet can be escaped before highlighting.
+const highlight = (snippet) => escapeHtml(snippet).replace(/\x02/g, "<mark>").replace(/\x03/g, "</mark>");
 let current = null;
 
 async function refreshList(items) {
@@ -19,9 +25,9 @@ async function refreshList(items) {
   rows.forEach((r) => {
     const li = document.createElement("li");
     li.dataset.id = r.id;
-    li.innerHTML = `<strong>${r.title}</strong>
-      <span class="chip sev-${r.severity}">${r.severity}</span>
-      ${r.snippet ? `<p class="snippet">${r.snippet}</p>` : ""}`;
+    li.innerHTML = `<strong>${escapeHtml(r.title)}</strong>
+      <span class="chip sev-${escapeHtml(r.severity)}">${escapeHtml(r.severity)}</span>
+      ${r.snippet ? `<p class="snippet">${highlight(r.snippet)}</p>` : ""}`;
     li.onclick = () => show(r.id);
     ul.appendChild(li);
   });

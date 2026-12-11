@@ -7,7 +7,6 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static("public"));
 
-// ---- helpers ----
 const getRunbook = db.prepare("SELECT * FROM runbooks WHERE id = ?");
 
 function validate(body) {
@@ -19,7 +18,6 @@ function validate(body) {
   return errors;
 }
 
-// ---- routes ----
 app.get("/api/runbooks", (req, res) => {
   const { tag } = req.query;
   let rows;
@@ -71,13 +69,19 @@ app.delete("/api/runbooks/:id", (req, res) => {
 app.get("/api/search", (req, res) => {
   const q = (req.query.q || "").trim();
   if (!q) return res.json([]);
+  // Quote each term so FTS5 operators and punctuation in user input are matched
+  // literally; the trailing * keeps prefix matching for search-as-you-type.
+  const match = q
+    .split(/\s+/)
+    .map((term) => `"${term.replace(/"/g, '""')}"*`)
+    .join(" ");
   const rows = db
     .prepare(
-      `SELECT r.*, snippet(runbooks_fts, 1, '<mark>', '</mark>', '…', 12) AS snippet
+      `SELECT r.*, snippet(runbooks_fts, 1, char(2), char(3), '…', 12) AS snippet
        FROM runbooks_fts f JOIN runbooks r ON r.id = f.rowid
        WHERE runbooks_fts MATCH ? ORDER BY rank LIMIT 25`
     )
-    .all(q.replace(/"/g, '""'));
+    .all(match);
   res.json(rows);
 });
 

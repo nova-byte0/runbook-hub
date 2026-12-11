@@ -1,4 +1,4 @@
-const { DatabaseSync } = require("node:sqlite"); // built into Node 22+, no native deps
+const { DatabaseSync } = require("node:sqlite");
 const fs = require("fs");
 const path = require("path");
 
@@ -42,7 +42,6 @@ db.exec(`
   END;
 `);
 
-// Seed a first runbook so the UI isn't empty on first run
 const count = db.prepare("SELECT COUNT(*) AS n FROM runbooks").get().n;
 if (count === 0) {
   db.prepare(

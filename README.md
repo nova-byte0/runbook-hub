@@ -1,52 +1,47 @@
 # Runbook Hub
 
-A lightweight knowledge base for on-call runbooks and incident postmortems, with full-text search and tagging. Built by an SRE who got tired of tribal knowledge living in chat threads.
-
-## Why
-
-When production breaks at 2 AM, the fix is usually something a teammate already figured out six months ago. Runbook Hub gives that knowledge a home: searchable, tagged, and fast.
+A small knowledge base for operational runbooks, with full-text search and tags. Runbooks are stored in SQLite and searched with FTS5.
 
 ## Features
 
-- **Runbooks** — step-by-step operational procedures with severity levels and service tags
-- **Full-text search** — SQLite FTS5 under the hood, instant results
-- **Tagging** — filter by service, severity, or team
-- **Postmortems** — blameless incident writeups linked to the runbooks they produced *(roadmap)*
+- Create, edit and delete runbooks with a service, severity and tags
+- Full-text search over titles, bodies and tags, with highlighted matches
+- Filter the list by tag
 
 ## Stack
 
-- Node.js 22+ + Express (REST API)
-- SQLite with FTS5 via Node's built-in `node:sqlite` (zero dependencies, zero config)
-- Vanilla JS frontend (no build step)
+- Node.js 22+ and Express
+- SQLite with FTS5, through Node's built-in `node:sqlite` module
+- Plain HTML, CSS and JavaScript on the front end, with no build step
 
-## Quick start
+## Running locally
 
 ```bash
 npm install
 npm run dev
-# open http://localhost:3000
 ```
+
+Then open http://localhost:3000. The database is created in `data/runbooks.db` on first run, with one example runbook.
 
 ## API
 
-| Method | Route                 | Purpose                        |
-|--------|-----------------------|--------------------------------|
-| GET    | /api/runbooks         | List (supports ?tag=)          |
-| POST   | /api/runbooks         | Create                         |
-| GET    | /api/runbooks/:id     | Read                           |
-| PUT    | /api/runbooks/:id     | Update                         |
-| DELETE | /api/runbooks/:id     | Delete                         |
-| GET    | /api/search?q=        | Full-text search               |
+| Method | Route               | Purpose                     |
+| ------ | ------------------- | --------------------------- |
+| GET    | /api/runbooks       | List runbooks, `?tag=` filters |
+| POST   | /api/runbooks       | Create a runbook            |
+| GET    | /api/runbooks/:id   | Get one runbook             |
+| PUT    | /api/runbooks/:id   | Update a runbook            |
+| DELETE | /api/runbooks/:id   | Delete a runbook            |
+| GET    | /api/search?q=      | Full-text search            |
 
-## Roadmap
+## Planned
 
-- [ ] Postmortem entity + linking to runbooks
-- [ ] Markdown rendering for runbook bodies
-- [ ] Auth (single-user token, then GitHub OAuth)
-- [ ] Revision history
-- [ ] Docker deployment
-- [ ] Tests (Jest + supertest)
+- Postmortems linked to the runbooks they produced
+- Markdown rendering for runbook bodies
+- Authentication
+- Revision history
+- Tests with Jest and supertest
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
